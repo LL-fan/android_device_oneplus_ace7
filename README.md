@@ -13,8 +13,14 @@ LineageOS device tree for the **OnePlus Ace 7** (`PYF110` / `OP68BBL1`, codename
 ## Dependencies
 
 - `device/oneplus/sm8850-common`
-- `device/oneplus/ace7-kernel`
+- [`device/oneplus/ace7-kernel`](https://github.com/LL-fan/android_device_oneplus_ace7-kernel)
 - `vendor/oneplus/ace7`
+
+## Kernel Device Trees (`dtb/` & `dts/`)
+
+- `dtb/`: Factory/prebuilt kernel device tree blobs (`000.dtb`–`013.dtb`, 14 files) and `dtbo.img` (24 MB)
+- `dts/`: Readable device tree sources (`000.dts`–`013.dts`) decompiled from `dtb/*.dtb` using `dtc -I dtb -O dts`
+- Full prebuilt kernel repository (kernel image, DTBs, DTBO, and kernel modules): [LL-fan/android_device_oneplus_ace7-kernel](https://github.com/LL-fan/android_device_oneplus_ace7-kernel)
 
 ## Prebuilt Camera APK
 
