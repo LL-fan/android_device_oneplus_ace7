@@ -1,0 +1,63 @@
+//
+// Prebuilt runtime resource overlays of project 26811 (OnePlus Ace 7).
+//
+// Source: factory /my_product/overlay/*.26811.apk  -- the ONLY 5 of the 84 overlay
+// APKs in the factory image that are machine specific (see
+// /root/ace7/ace7-plan/cfg/inventory.md section 1.2 A). They are kept as prebuilt
+// APKs on purpose: rebuilding them from source would require the OPLUS resource
+// names of the target packages.
+//
+// Module type "prebuilt_overlay" is defined in build/soong/etc/prebuilt_etc.go:68
+// (PrebuiltOverlayFactory -> InitPrebuiltEtcModule(module, "overlay")), so it
+// installs to <partition>/overlay/<filename> -- exactly where OverlayManagerService
+// looks for pre-installed RROs. "product_specific: true" selects /product/overlay
+// (the factory keeps them in my_product/overlay, which Lineage does not build).
+//
+// NOTE: there is no "prebuilt_runtime_resource_overlay" module type in this Soong
+// tree (build/soong/java/rro.go:34-36 only registers runtime_resource_overlay,
+// autogen_runtime_resource_overlay and override_runtime_resource_overlay, all of
+// which build from source). Do NOT replace these with android_app_import: that
+// would install the APKs to /product/app/, where they are useless.
+//
+// device.mk must add every module name below to PRODUCT_PACKAGES.
+//
+
+prebuilt_overlay {
+    name: "ace7-SystemUIResOverlay-26811",
+    owner: "oneplus",
+    src: "com.android.SystemUIResOverlay.26811.apk",
+    filename: "com.android.SystemUIResOverlay.26811.apk",
+    product_specific: true,
+}
+
+prebuilt_overlay {
+    name: "ace7-FrameworkResOverlayDisplay-26811",
+    owner: "oneplus",
+    src: "android_framework_res_overlay.display.product.26811.apk",
+    filename: "android_framework_res_overlay.display.product.26811.apk",
+    product_specific: true,
+}
+
+prebuilt_overlay {
+    name: "ace7-FrameworkResOverlayNetwork-26811",
+    owner: "oneplus",
+    src: "framework_res_overlay.network.26811.apk",
+    filename: "framework_res_overlay.network.26811.apk",
+    product_specific: true,
+}
+
+prebuilt_overlay {
+    name: "ace7-CarrierConfigOverlay-26811",
+    owner: "oneplus",
+    src: "CarrierConfigOverlay.product.26811.apk",
+    filename: "CarrierConfigOverlay.product.26811.apk",
+    product_specific: true,
+}
+
+prebuilt_overlay {
+    name: "ace7-WallpaperLivepickerOverlay-26811",
+    owner: "oneplus",
+    src: "com.android.wallpaper.livepicker.overlay.26811.apk",
+    filename: "com.android.wallpaper.livepicker.overlay.26811.apk",
+    product_specific: true,
+}

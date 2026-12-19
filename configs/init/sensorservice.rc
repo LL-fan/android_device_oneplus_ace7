@@ -1,0 +1,6 @@
+service sensorservice /system/bin/sensorservice
+    class main
+    user system
+    group system
+    interface aidl android.frameworks.sensorservice.ISensorManager/default
+    seclabel u:r:sensor_service_server:s0

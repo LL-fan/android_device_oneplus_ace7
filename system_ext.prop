@@ -1,0 +1,51 @@
+#
+# system_ext.prop -- OnePlus Ace 7 / PYF110 / prjname 26811
+#
+# Wiring (owned by BoardConfig.mk):
+#   TARGET_SYSTEM_EXT_PROP += $(DEVICE_PATH)/system_ext.prop
+#   -> Soong build_prop "system_ext-build.prop" -> /system_ext/build.prop
+#      build/soong/android/build_prop.go:94, gen_build_prop.py:572
+#   (sm8850-common/system_ext.prop is appended as well -- nothing here collides
+#    with it, checked key by key.)
+#
+# Source annotation on the line above each key. init only honours '#' at the start
+# of a line (system/core/init/property_service.cpp:742), so no trailing comments.
+#
+
+# ---------------------------------------------------------------------------
+# 1. IFAA / biometric identity string
+#    Format "<brand>-R<prjname>". The sibling device tree in this repo carries
+#    that same pattern with the older project number; prjname here is 26811
+#    (odm/build.prop:14 "ro.separate.soft=26811", my_manifest/build.prop:84).
+#    The factory dump has no ifaa key of its own -> value is derived, not copied.
+# ---------------------------------------------------------------------------
+# [DEV] pattern taken from the sibling device tree + prjname 26811
+sys.oplus.ifaa.model=ONEPLUS-R26811
+
+# ---------------------------------------------------------------------------
+# 2. OPLUS API level advertised to OPLUS components
+# ---------------------------------------------------------------------------
+# system_ext/etc/build.prop:188
+ro.build.version.oplus.api=40
+# system_ext/etc/build.prop:189
+ro.build.version.oplus.sub_api=24
+# system_ext/etc/build.prop:190
+ro.build.version.module.sub_api=1
+# system_ext/etc/build.prop:201
+ro.oplus.theme.version=17000
+
+# ---------------------------------------------------------------------------
+# 3. Hardware identity keys whose official home is /system_ext/build.prop
+# ---------------------------------------------------------------------------
+# system_ext/etc/build.prop:183
+ro.hardware.uwb_uci=SR100
+
+# ---------------------------------------------------------------------------
+# 4. Project number fallback
+#    Official home is odm (/odm/build.prop:14, installed as a blob and also
+#    re-imported by odm.prop), so this is a safety net only: system_ext is loaded
+#    before odm, so at runtime the odm value wins and both are "26811".
+#    Read by hardware/oplus RROs to pick the per-project resources.
+# ---------------------------------------------------------------------------
+# odm/build.prop:14  [DUP-ODM]
+ro.separate.soft=26811

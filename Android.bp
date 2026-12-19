@@ -1,0 +1,24 @@
+//
+// Copyright (C) 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Placeholder for the prebuilt-kernel UAPI headers. The Ace 7 build does not
+// compile any kernel-dependent vendor module (all QCOM HALs come from the
+// factory blobs), so this module only has to exist for vendor/lineage's
+// soong_config conditions.
+cc_library_headers {
+    name: "ace7_stock_kernel_uapi",
+    export_include_dirs: ["prebuilts/kernel-uapi"],
+    vendor: true,
+}
+
+android_app_import {
+    name: "Ace7OplusCamera",
+    apk: "prebuilts/OplusCamera-ace7.apk",
+    system_ext_specific: true,
+    privileged: true,
+    presigned: true,
+    overrides: ["Aperture", "ApertureLensLauncher"],
+    dex_preopt: { enabled: false },
+}

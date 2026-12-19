@@ -1,0 +1,126 @@
+#
+# system.prop -- OnePlus Ace 7 / PYF110 / mario / prjname 26811
+#
+# Wiring (owned by BoardConfig.mk): TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
+#   -> Soong build_prop "system-build.prop" -> /system/build.prop
+#      build/soong/android/build_prop.go:93 (SystemPropFiles), gen_build_prop.py:552
+#
+# Everything below comes from a partition Lineage does not build (my_product) or
+# from the factory /system/build.prop, whose machine values are regenerated away.
+# Source annotation sits on the line ABOVE each key -- see the note at the end of
+# this header about why there are no trailing comments.
+#
+# DELIBERATELY NOT SET HERE
+#   ro.sf.lcd_density=560
+#     The build already emits it from TARGET_SCREEN_DENSITY (build/make/core/
+#     sysprop_config.mk:133-135 and build/soong/scripts/gen_build_prop.py:510),
+#     into the SAME /system/build.prop. Writing it again would be a duplicate
+#     assignment, which post_process_props.py rejects
+#     (build/make/tools/post_process_props.py:110-138) unless the values match.
+#     BoardConfig.mk owns TARGET_SCREEN_DENSITY := 560 -- factory value
+#     my_product/build.prop:94.
+#   ro.product.property_source_order  -> it lives in odm.prop (its official home is
+#     /system/build.prop:205, but odm/vendor ordering makes odm the safer place).
+#
+# NOTE ON COMMENTS
+#   init only treats '#' as a comment when it is the FIRST character
+#   (system/core/init/property_service.cpp:742); a trailing comment would become
+#   part of the value. post_process_props.py keeps comment-only lines verbatim.
+#
+
+# ---------------------------------------------------------------------------
+# 1. Resolution / density buckets
+# ---------------------------------------------------------------------------
+# my_product/build.prop:99
+ro.oplus.resolution.low=1080,2354
+# my_product/build.prop:100
+ro.oplus.resolution.high=1272,2772
+# my_product/build.prop:97
+ro.oplus.density.fhd_default=480
+# my_product/build.prop:98
+ro.oplus.density.qhd_default=560
+# my_product/build.prop:95
+ro.density.screenzoom.fdh=380,408,480,540,540
+# my_product/build.prop:96
+ro.density.screenzoom.qdh=500,476,560,600,620
+# my_product/build.prop:114
+ro.oplus.display.screenSizeInches.primary=6.78
+# my_product/build.prop:115
+ro.oplus.display.screenSizeCentimeter.primary=17.23
+# my_product/build.prop:113
+ro.display.screen_type=1
+
+# ---------------------------------------------------------------------------
+# 2. Refresh rate (144/165/185 Hz panel) -- machine critical
+# ---------------------------------------------------------------------------
+# my_product/build.prop:91
+persist.oplus.display.ogfr.exclusive=144,165,185
+# my_product/build.prop:88
+persist.oplus.display.vrr=1
+# my_product/build.prop:89
+persist.oplus.display.vrr.adfr=2
+# my_product/build.prop:93
+persist.oplus.display.minifps.normalize=true
+# my_product/build.prop:92
+sys.oplus.display.refreshrate_thread=true
+# my_product/build.prop:201
+persist.performance.rapid.refresh_rate.level=165
+# my_product/build.prop:202
+persist.performance.rapid.refresh_rate.is_perf_mode=true
+# my_product/build.prop:206
+persist.performance.rapid.refresh_rate.enable_app.off_rate=0
+# my_product/build.prop:90
+vendor.display.smomo_game_support=0
+
+# ---------------------------------------------------------------------------
+# 3. Cutout / under-screen light sensor geometry
+# ---------------------------------------------------------------------------
+# my_product/build.prop:118
+ro.oplus.display.screenhole.positon=595,42:677,124
+# my_product/build.prop:119
+ro.oplus.display.screen.heteromorphism=595,42:677,124
+# my_product/build.prop:107
+ro.display.underscreen.lightsensor.support=1
+# my_product/build.prop:108
+ro.display.underscreen.lightsensor.screenshot.period=50
+# my_product/build.prop:109
+ro.lcd.display.screen.underlightsensor.region=733,37,821,123
+# my_product/build.prop:110
+ro.oplus.lcd.display.screen.underlightsensor.region=733,37,821,123
+# my_product/build.prop:111
+ro.oplus.lcd.display.screen.underlightsensor.screensize=1272,2772
+
+# ---------------------------------------------------------------------------
+# 4. Brightness curve / HDR features
+# ---------------------------------------------------------------------------
+# my_product/build.prop:103
+ro.display.brightness.curve.name=outdoor_expressiveness
+# my_product/build.prop:104
+ro.display.brightness.new.animation=1
+# my_product/build.prop:105
+ro.display.brightness.brightness.mode=1
+# my_product/build.prop:120
+ro.display.brightness.dobly.enter.rate=3750
+# my_product/build.prop:121
+ro.display.brightness.dobly.exit.rate=700
+# my_product/build.prop:83
+ro.oplus.fusionlight=true
+# my_product/build.prop:101
+persist.sys.feature.support.edrlistener=true
+# my_product/build.prop:102
+persist.sys.feature.uhdr.support=true
+# my_product/build.prop:112
+ro.oplus.vpplisttype=new
+
+# ---------------------------------------------------------------------------
+# 5. RenderEngine backend: use Graphite (Vulkan), matching factory ColorOS.
+#    The factory never exercises the Ganesh (GL) primeShaderCache path; on this
+#    SnapAlloc + Adreno combo the GL import of a writeable RGBA8888 buffer aborts
+#    SurfaceFlinger (LOG_ALWAYS_FATAL "Failed to create a valid texture").
+#    debug.renderengine.graphite maps to FlagManager graphite_renderengine
+#    (frameworks/native/services/surfaceflinger/common/FlagManager.cpp:291).
+# ---------------------------------------------------------------------------
+debug.renderengine.backend=skiavkthreaded
+
+# Native GL is a placeholder on this BSP; boot animation uses ANGLE/Vulkan.
+ro.bootanimation.use_angle=false

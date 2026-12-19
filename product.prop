@@ -1,0 +1,34 @@
+#
+# product.prop -- OnePlus Ace 7 / PYF110 / prjname 26811
+#
+# Wiring (owned by BoardConfig.mk):
+#   TARGET_PRODUCT_PROP += $(DEVICE_PATH)/product.prop
+#   -> Soong build_prop "product-build.prop" -> /product/build.prop
+#      build/soong/android/build_prop.go:95, gen_build_prop.py:598
+#
+# The factory /product/etc/build.prop (stage-f/product/etc/build.prop, 91 lines)
+# contains NO machine specific key at all -- only AOSP/QCOM platform defaults
+# (generate-common-build-props, audio.offload.*, aaudio.*, remote_provisioning.*,
+# media.stagefright.audio.deep, ...) which sm8850-common/product.prop already
+# provides. Nothing is copied here, on purpose: a second definition of the same
+# key in the same file is a hard build error
+# (build/make/tools/post_process_props.py:110-138, "found duplicate sysprop
+# assignments").
+#
+# Only keys that must win over an EARLIER prop file of the same partition could
+# live here. Currently there are none: every OPLUS product-side key of this
+# device comes from my_product/my_region, which are handled in vendor.prop.
+#
+# ---------------------------------------------------------------------------
+# KNOWN CANDIDATE (left disabled on purpose -- see the report section "待确认")
+#
+# ro.vendor.oplus.market.name is set in vendor.prop to 一加 Ace 7, but
+# /odm/etc/build.prop is loaded AFTER /vendor/build.prop
+# (system/core/init/property_service.cpp:1220 vs :1223) and re-declares it as
+# PYF110 (/odm/build.prop:18), so at runtime the odm value wins.
+# /product/build.prop is the LAST file loaded (:1224) -- if the UI really has to
+# show 一加 Ace 7, uncomment the line below. It is commented out because the
+# Lineage Settings/About screen takes ro.product.model (PYF110), not this key,
+# and because it would create a second definition site for the same value.
+#
+# ro.vendor.oplus.market.name=一加 Ace 7
