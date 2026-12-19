@@ -22,24 +22,6 @@ LineageOS device tree for the **OnePlus Ace 7** (`PYF110` / `OP68BBL1`, codename
 - `dts/`: Readable device tree sources (`000.dts`–`013.dts`) decompiled from `dtb/*.dtb` using `dtc -I dtb -O dts`
 - Full prebuilt kernel repository (kernel image, DTBs, DTBO, and kernel modules): [LL-fan/android_device_oneplus_ace7-kernel](https://github.com/LL-fan/android_device_oneplus_ace7-kernel)
 
-## Prebuilt Camera APK
-
-`prebuilts/OplusCamera-ace7.apk` (144 MB) exceeds GitHub's 100 MB single-file limit and is distributed via [GitHub Releases](https://github.com/LL-fan/android_device_oneplus_ace7/releases).
-
-Before building, download and place it at `device/oneplus/ace7/prebuilts/OplusCamera-ace7.apk`:
-
-```bash
-# Using curl
-curl -fL -o device/oneplus/ace7/prebuilts/OplusCamera-ace7.apk \
-  https://github.com/LL-fan/android_device_oneplus_ace7/releases/download/v1.0.0/OplusCamera-ace7.apk
-
-# Or using GitHub CLI
-gh release download v1.0.0 \
-  --repo LL-fan/android_device_oneplus_ace7 \
-  --pattern OplusCamera-ace7.apk \
-  --dir device/oneplus/ace7/prebuilts
-```
-
 ## Build
 
 ```bash
